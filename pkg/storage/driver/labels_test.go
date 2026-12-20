@@ -41,6 +41,18 @@ func TestLabelsMatch(t *testing.T) {
 			labels(map[string]string{"KEY_A": "VAL_A", "KEY_B": "VAL_B"}),
 			false,
 		},
+		{
+			"missing key with empty selector value",
+			labels(map[string]string{"KEY_A": "VAL_A"}),
+			labels(map[string]string{"KEY_MISSING": ""}),
+			false,
+		},
+		{
+			"present key with empty value",
+			labels(map[string]string{"KEY_A": "VAL_A", "KEY_EMPTY": ""}),
+			labels(map[string]string{"KEY_EMPTY": ""}),
+			true,
+		},
 	}
 
 	for _, tt := range tests {

@@ -31,8 +31,9 @@ func (lbs labels) keys() (ls []string) {
 }
 
 func (lbs labels) match(set labels) bool {
-	for _, key := range set.keys() {
-		if lbs.get(key) != set.get(key) {
+	for key, val := range set {
+		v, ok := lbs[key]
+		if !ok || v != val {
 			return false
 		}
 	}
